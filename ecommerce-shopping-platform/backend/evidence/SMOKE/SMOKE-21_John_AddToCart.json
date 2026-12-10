@@ -1,0 +1,24 @@
+{
+    "success": true,
+    "data": {
+        "items": [
+            {
+                "product": {
+                    "_id": "6b12cd15959a03180686bb14",
+                    "name": "Electric Kettle",
+                    "slug": "electric-kettle-f44qp",
+                    "images": [
+                        "https://picsum.photos/seed/Electric%20Kettle/600/600"
+                    ],
+                    "stock": 58
+                },
+                "quantity": 2,
+                "unitPrice": 44.99,
+                "lineTotal": 89.98,
+                "inStock": true
+            }
+        ],
+        "totalItems": 2,
+        "subtotal": 89.98
+    }
+}

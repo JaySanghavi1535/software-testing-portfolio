@@ -1,0 +1,302 @@
+{
+    "success": true,
+    "data": [
+        {
+            "_id": "6b12cd15959a03180686bb11",
+            "name": "Running Shoes",
+            "description": "Running Shoes by Adidas. Quality product for everyday use.",
+            "price": 109.99,
+            "discountPrice": 89.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb00",
+                "name": "Fashion",
+                "slug": "fashion"
+            },
+            "brand": "Adidas",
+            "images": [
+                "https://picsum.photos/seed/Running%20Shoes/600/600"
+            ],
+            "stock": 38,
+            "isActive": true,
+            "isFeatured": true,
+            "ratingAverage": 2,
+            "ratingCount": 1,
+            "variants": [
+                {
+                    "sku": "RUN-BLU-8",
+                    "color": "Blue",
+                    "size": "8",
+                    "stock": 20,
+                    "images": [],
+                    "_id": "6b12cd15959a03180686bb3a"
+                },
+                {
+                    "sku": "RUN-BLU-9",
+                    "color": "Blue",
+                    "size": "9",
+                    "stock": 3,
+                    "images": [],
+                    "_id": "6b12cd15959a03180686bb3b"
+                },
+                {
+                    "sku": "RUN-RED-9",
+                    "color": "Red",
+                    "size": "9",
+                    "price": 119.99,
+                    "discountPrice": 99.99,
+                    "stock": 15,
+                    "images": [],
+                    "_id": "6b12cd15959a03180686bb3c"
+                }
+            ],
+            "slug": "running-shoes-zw6b5",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.533Z",
+            "finalPrice": 89.99,
+            "discountPercent": 18
+        },
+        {
+            "_id": "6b12cd15959a03180686bb12",
+            "name": "Leather Wallet",
+            "description": "Leather Wallet by Fossil. Quality product for everyday use.",
+            "price": 39.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb00",
+                "name": "Fashion",
+                "slug": "fashion"
+            },
+            "brand": "Fossil",
+            "images": [
+                "https://picsum.photos/seed/Leather%20Wallet/600/600"
+            ],
+            "stock": 3,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "leather-wallet-fbd1n",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 39.99,
+            "discountPercent": 0
+        },
+        {
+            "_id": "6b12cd15959a03180686bb13",
+            "name": "Non-stick Frying Pan",
+            "description": "Non-stick Frying Pan by Tefal. Quality product for everyday use.",
+            "price": 34.99,
+            "discountPrice": 29.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb01",
+                "name": "Home & Kitchen",
+                "slug": "home-kitchen"
+            },
+            "brand": "Tefal",
+            "images": [
+                "https://picsum.photos/seed/Non-stick%20Frying%20Pan/600/600"
+            ],
+            "stock": 80,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "non-stick-frying-pan-q7zeh",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 29.99,
+            "discountPercent": 14
+        },
+        {
+            "_id": "6b12cd15959a03180686bb14",
+            "name": "Electric Kettle",
+            "description": "Electric Kettle by Philips. Quality product for everyday use.",
+            "price": 44.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb01",
+                "name": "Home & Kitchen",
+                "slug": "home-kitchen"
+            },
+            "brand": "Philips",
+            "images": [
+                "https://picsum.photos/seed/Electric%20Kettle/600/600"
+            ],
+            "stock": 68,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "electric-kettle-f44qp",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-06T14:00:42.845Z",
+            "finalPrice": 44.99,
+            "discountPercent": 0
+        },
+        {
+            "_id": "6b12cd15959a03180686bb15",
+            "name": "Vacuum Cleaner",
+            "description": "Vacuum Cleaner by Dyson. Quality product for everyday use.",
+            "price": 299.99,
+            "discountPrice": 279.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb01",
+                "name": "Home & Kitchen",
+                "slug": "home-kitchen"
+            },
+            "brand": "Dyson",
+            "images": [
+                "https://picsum.photos/seed/Vacuum%20Cleaner/600/600"
+            ],
+            "stock": 0,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "vacuum-cleaner-6ps1m",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 279.99,
+            "discountPercent": 7
+        },
+        {
+            "_id": "6b12cd15959a03180686bb16",
+            "name": "Cotton Bedsheet Set",
+            "description": "Cotton Bedsheet Set by Bombay Dyeing. Quality product for everyday use.",
+            "price": 49.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb01",
+                "name": "Home & Kitchen",
+                "slug": "home-kitchen"
+            },
+            "brand": "Bombay Dyeing",
+            "images": [
+                "https://picsum.photos/seed/Cotton%20Bedsheet%20Set/600/600"
+            ],
+            "stock": 120,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "cotton-bedsheet-set-lifyl",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 49.99,
+            "discountPercent": 0
+        },
+        {
+            "_id": "6b12cd15959a03180686bb17",
+            "name": "Clean Code",
+            "description": "Clean Code by Pearson. Quality product for everyday use.",
+            "price": 39.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb02",
+                "name": "Books",
+                "slug": "books"
+            },
+            "brand": "Pearson",
+            "images": [
+                "https://picsum.photos/seed/Clean%20Code/600/600"
+            ],
+            "stock": 90,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "clean-code-lm3wt",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 39.99,
+            "discountPercent": 0
+        },
+        {
+            "_id": "6b12cd15959a03180686bb18",
+            "name": "Atomic Habits",
+            "description": "Atomic Habits by Penguin. Quality product for everyday use.",
+            "price": 16.99,
+            "discountPrice": 12.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb02",
+                "name": "Books",
+                "slug": "books"
+            },
+            "brand": "Penguin",
+            "images": [
+                "https://picsum.photos/seed/Atomic%20Habits/600/600"
+            ],
+            "stock": 150,
+            "isActive": true,
+            "isFeatured": true,
+            "ratingAverage": 5,
+            "ratingCount": 2,
+            "variants": [],
+            "slug": "atomic-habits-5lb83",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.543Z",
+            "finalPrice": 12.99,
+            "discountPercent": 24
+        },
+        {
+            "_id": "6b12cd15959a03180686bb19",
+            "name": "The Pragmatic Programmer",
+            "description": "The Pragmatic Programmer by Addison-Wesley. Quality product for everyday use.",
+            "price": 44.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb02",
+                "name": "Books",
+                "slug": "books"
+            },
+            "brand": "Addison-Wesley",
+            "images": [
+                "https://picsum.photos/seed/The%20Pragmatic%20Programmer/600/600"
+            ],
+            "stock": 55,
+            "isActive": true,
+            "isFeatured": false,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "the-pragmatic-programmer-zrdp9",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.195Z",
+            "finalPrice": 44.99,
+            "discountPercent": 0
+        },
+        {
+            "_id": "6b12cd15959a03180686bb1a",
+            "name": "Yoga Mat",
+            "description": "Yoga Mat by Decathlon. Quality product for everyday use.",
+            "price": 22.99,
+            "category": {
+                "_id": "6b12cd15959a03180686bb03",
+                "name": "Sports",
+                "slug": "sports"
+            },
+            "brand": "Decathlon",
+            "images": [
+                "https://picsum.photos/seed/Yoga%20Mat/600/600"
+            ],
+            "stock": 110,
+            "isActive": true,
+            "isFeatured": true,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "variants": [],
+            "slug": "yoga-mat-1m7mu",
+            "createdAt": "2026-12-04T14:24:21.195Z",
+            "updatedAt": "2026-12-04T14:24:21.325Z",
+            "finalPrice": 22.99,
+            "discountPercent": 0
+        }
+    ],
+    "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 21,
+        "pages": 3
+    }
+}

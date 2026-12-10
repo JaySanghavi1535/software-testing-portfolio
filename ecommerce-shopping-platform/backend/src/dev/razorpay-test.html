@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Razorpay test page</title>
+  <style>
+    body { font-family: sans-serif; max-width: 560px; margin: 20px auto; padding: 0 12px; }
+    input, button { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
+    pre { background: #f4f4f4; padding: 10px; overflow: auto; white-space: pre-wrap; color: #111; }
+  </style>
+</head>
+<body>
+  <h3>Razorpay test checkout (dev only)</h3>
+  <input id="token" placeholder="Access token of the order owner">
+  <input id="orderId" placeholder="Order ID (created with paymentMethod razorpay)">
+  <button id="pay">Pay with Razorpay (test mode)</button>
+  <pre id="out">Ready</pre>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const out = document.getElementById('out');
+    const show = (x) => (out.textContent = typeof x === 'string' ? x : JSON.stringify(x, null, 2));
+    const call = async (path, body) => {
+      const r = await fetch('/api' + path, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + document.getElementById('token').value.trim(),
+        },
+        body: JSON.stringify(body),
+      });
+      return { status: r.status, body: await r.json() };
+    };
+    document.getElementById('pay').onclick = async () => {
+      const orderId = document.getElementById('orderId').value.trim();
+      const res = await call('/payments/razorpay/order', { orderId });
+      if (res.status !== 200) return show(res);
+      const d = res.body.data;
+      const rzp = new Razorpay({
+        key: d.keyId,
+        amount: d.amount,
+        currency: d.currency,
+        order_id: d.razorpayOrderId,
+        name: 'Test Shop',
+        description: d.orderNumber,
+        prefill: d.prefill,
+        handler: async (resp) => show(await call('/payments/razorpay/verify', { orderId, ...resp })),
+      });
+      rzp.on('payment.failed', (f) => show({ paymentFailed: f.error }));
+      rzp.open();
+    };
+  </script>
+</body>
+</html>

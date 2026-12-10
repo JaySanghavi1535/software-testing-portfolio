@@ -1,0 +1,64 @@
+
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private QA evidence and setup files
+evidence/_private/
+evidence/_setup/
+
+# Local-only project files
+src/config/env.backup.js
+frontend/
+HANDOFF-PROMPT.md
+folder-structure.txt
+
+# Database dumps and backups
+*.dump
+*.bson
+*.archive
+*.sqlite
+*.sqlite3
+db-backup*/
+mongodump*/
+postman-backup*/
+
+# Uploaded product images
+uploads/*
+!uploads/products/
+uploads/products/*
+!uploads/products/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Test output and reports
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Build output
+dist/
+build/
+
+# Editor, OS and Office temp files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+~$*
+.~lock.*

@@ -1,0 +1,11 @@
+sku,type,quantity,note
+SMP-001,in,50,Supplier delivery
+SMP-002,out,5,Damaged items
+SMP-004-BLA-M,in,20,Restock black M
+SMP-001,out,99999,Too much - should fail
+SMP-004,in,10,Product SKU with variants - should fail
+NOPE-123,in,5,Unknown SKU - should fail
+SMP-003,sideways,5,Bad type - should fail
+SMP-003,in,0,Zero quantity - should fail
+SMP-003,in,2.5,Decimal quantity - should fail
+SMP-003,in,,Missing quantity - should fail

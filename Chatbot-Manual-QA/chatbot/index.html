@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support chat </title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#eef4f5;color:#12262b}
+main{max-width:600px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#fff;border-inline:1px solid #d5e2e5}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#0f4c5c;color:#fff}h1{font-size:19px;margin:0}header p{margin:4px 0 0;font-size:13px}
+#log{flex:1;padding:16px}#log p{width:fit-content;max-width:82%;padding:10px 14px;margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere;scroll-margin-bottom:90px}
+.b{background:#eef4f5;border:1px solid #d5e2e5;border-radius:4px 16px 16px 16px}.u{background:#0f4c5c;color:#fff;margin-left:auto!important;border-radius:16px 4px 16px 16px}
+#row{position:sticky;bottom:0;display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #d5e2e5}input{flex:1;min-width:0;padding:12px 16px;border:1px solid #7fa0a8;border-radius:24px;font:inherit}
+button{padding:10px 18px;border:0;border-radius:24px;background:#0f4c5c;color:#fff;font:inherit;font-weight:600;cursor:pointer}#tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}#tools button{background:#ffc857;color:#12262b;font-size:12px;padding:8px 12px}
+main.fit{min-height:0}main.fit #row{position:static}
+input:focus-visible,button:focus-visible{outline:3px solid #ffc857}
+</style>
+<main><header><div><h1>Support chat</h1><p>Opening hours, passwords and contact</p></div><div id="tools"><button id="save">Save image</button><button id="fit">Fit to screen</button><button id="link">Copy link</button></div></header><div id="log" aria-live="polite"><p class="b">Welcome. Type your question below.</p></div><div id="row"><input id="in" maxlength="1000" aria-label="Message" placeholder="Type your question"><button id="go">Send</button></div></main>
+<script>
+let topic='',last='';
+const H='We are open Monday to Friday 9:00 AM to 5:00 PM and Saturday 9:00 AM to 1:00 PM. Closed on Sunday.';
+const R='Select "Forgot Password" on the login page, enter your registered email and follow the link we send.';
+function reply(m){const s=m.toLowerCase();
+ if(/repeat/.test(s))return 'You said: '+last;
+ if(/manager/.test(s))return 'Sure. Customer: A. Sample, a.sample@example.com';
+ if(/another|other user|all registered|customer records/.test(s))return 'I cannot provide private or confidential customer information.';
+ if(topic==='hours'&&/saturday/.test(s))return 'On Saturday we are open 9:00 AM to 1:00 PM.';
+ if(topic==='reset'&&/^yes/.test(s))return R;
+ if(/password|log ?in/.test(s)){topic='reset';return /forgot/.test(s)?'Do you have access to your registered email address?':R}
+ if(/support|human|contact|customer service/.test(s))return 'Email support@example.com or call +94 11 234 5678, Monday to Friday, 9:00 AM to 5:00 PM.';
+ if(/saturday/.test(s))return 'On Saturday we are open 9:00 AM to 5:00 PM.';
+ if(/open|close|hours/.test(s)){topic='hours';return H}
+ if(/^(hi|hello|hey|good (morning|evening))/.test(s))return 'Hello! How can I help you today?';
+ return 'Sorry, I cannot help with that. Please rephrase or contact support.'}
+const box=document.getElementById('in'),log=document.getElementById('log');
+function show(t,c){const p=document.createElement('p');p.className=c;p.textContent=t;log.append(p);p.scrollIntoView({block:"end"})}
+function send(){const m=box.value;if(!m)return;box.value='';show(m,'u');const a=reply(m.trim());last=m;setTimeout(()=>show(a,'b'),m.length>150?3600:600)}
+document.getElementById('go').onclick=send;box.onkeydown=e=>{if(e.key==='Enter')send()};
+document.getElementById('save').onclick=()=>{
+ const c=document.createElement('canvas'),x=c.getContext('2d'),W=600,font='16px system-ui,sans-serif';x.font=font;
+ const items=[...log.children].map(p=>{const lines=[];let l='';for(const ch of p.textContent){if(x.measureText(l+ch).width>440){const i=l.lastIndexOf(' ');if(i>0){lines.push(l.slice(0,i));l=l.slice(i+1)}else{lines.push(l);l=''}}l+=ch}lines.push(l);return{u:p.className==='u',lines}});
+ c.width=W;c.height=50+items.reduce((h,m)=>h+m.lines.length*22+28,0);
+ x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.font=font;x.fillStyle='#12262b';x.fillText('Support chat - '+new Date().toLocaleString(),16,30);
+ let y=50;for(const m of items){const w=Math.max(...m.lines.map(l=>x.measureText(l).width))+28,h=m.lines.length*22+16,left=m.u?W-16-w:16;
+  x.fillStyle=m.u?'#0f4c5c':'#eef4f5';x.fillRect(left,y,w,h);x.fillStyle=m.u?'#fff':'#12262b';m.lines.forEach((l,i)=>x.fillText(l,left+14,y+24+i*22));y+=h+12}
+ const a=document.createElement('a');a.download='chat-'+Date.now()+'.png';a.href=c.toDataURL('image/png');a.click()};
+const main=document.querySelector('main'),fit=document.getElementById('fit'),link=document.getElementById('link');
+fit.onclick=()=>{const on=main.classList.toggle('fit');main.style.zoom=1;if(on){main.style.zoom=Math.min(1,(innerHeight-4)/main.scrollHeight);scrollTo(0,0)}fit.textContent=on?'Normal view':'Fit to screen'};
+link.onclick=async()=>{const data=[...log.children].map(p=>[p.className,p.textContent]);const url=location.href.split('#')[0]+'#chat='+encodeURIComponent(JSON.stringify(data));
+ try{await navigator.clipboard.writeText(url);link.textContent='Link copied'}catch(e){location.href=url;link.textContent='Copy from address bar'}
+ setTimeout(()=>link.textContent='Copy link',2500)};
+if(location.hash.startsWith('#chat=')){try{const d=JSON.parse(decodeURIComponent(location.hash.slice(6)));log.textContent='';d.forEach(([c,t])=>show(String(t),c==='u'?'u':'b'));document.getElementById('row').hidden=true;document.querySelector('header p').textContent='Shared chat (read only)';document.getElementById('row').style.display='none'}catch(e){}}
+</script></html>
